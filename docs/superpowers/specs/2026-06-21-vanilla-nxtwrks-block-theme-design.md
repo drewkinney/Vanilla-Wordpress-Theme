@@ -6,7 +6,7 @@
 
 ## Overview
 
-Convert the existing classic PHP WordPress theme (`Vanilla`) into a modern FSE (Full Site Editing) block theme called **Vanilla NXTWRKS**. The new theme lives in a new `/vanilla-nxtwrks/` directory alongside the old classic theme — the old files are untouched.
+Convert the existing classic PHP WordPress theme (`Vanilla`) into a modern FSE (Full Site Editing) block theme called **Vanilla by NXTWRKS**. The new theme lives in a new `/vanilla-nxtwrks/` directory alongside the old classic theme — the old files are untouched.
 
 **Theme type:** Starter/product theme. Demo copy ("Northgate Digital") stays as placeholder content; end-users customize via the Site Editor.
 **WP version target:** 6.2+
@@ -29,6 +29,7 @@ vanilla-nxtwrks/
 │   ├── single.html               ← Single post
 │   ├── page.html                 ← Static page
 │   ├── page-2-col-right.html     ← 2-column with right sidebar
+│   ├── page-2-col-left.html      ← 2-column with left sidebar
 │   └── 404.html                  ← Full-screen error page
 ├── parts/
 │   ├── header.html               ← Frosted-glass nav (Navigation block)
@@ -160,7 +161,13 @@ Sequence of block patterns + template parts:
 ### `page-2-col-right.html`
 1. Header part
 2. Page hero pattern (same as `page.html`)
-3. Two-column body: col-md-8 (main content) + col-md-4 (sidebar widget area)
+3. Two-column body: col-md-8 (main content) + col-md-4 (sidebar widget area, right)
+4. Footer part
+
+### `page-2-col-left.html`
+1. Header part
+2. Page hero pattern (same as `page.html`)
+3. Two-column body: col-md-4 (sidebar widget area, left) + col-md-8 (main content)
 4. Footer part
 
 ### `404.html`

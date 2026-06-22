@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Pistachio",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#0a0f0b" },
+        { "slug": "light",  "name": "Light",  "color": "#f4f8f3" },
+        { "slug": "accent", "name": "Accent", "color": "#5a7848" },
+        { "slug": "border", "name": "Border", "color": "#c4d8bc" }
+      ]
+    }
+  }
+}

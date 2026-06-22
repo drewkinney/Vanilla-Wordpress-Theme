@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Dulce de Leche",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#140e06" },
+        { "slug": "light",  "name": "Light",  "color": "#fef6e0" },
+        { "slug": "accent", "name": "Accent", "color": "#c87830" },
+        { "slug": "border", "name": "Border", "color": "#e8cc98" }
+      ]
+    }
+  }
+}

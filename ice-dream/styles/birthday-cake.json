@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Birthday Cake",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#0f0a14" },
+        { "slug": "light",  "name": "Light",  "color": "#faf0ff" },
+        { "slug": "accent", "name": "Accent", "color": "#9060c8" },
+        { "slug": "border", "name": "Border", "color": "#e0c8f0" }
+      ]
+    }
+  }
+}

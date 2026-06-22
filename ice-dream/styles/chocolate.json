@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Chocolate",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#180e09" },
+        { "slug": "light",  "name": "Light",  "color": "#faf5ef" },
+        { "slug": "accent", "name": "Accent", "color": "#7c4a2c" },
+        { "slug": "border", "name": "Border", "color": "#e0cfc0" }
+      ]
+    }
+  }
+}

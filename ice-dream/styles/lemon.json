@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Lemon",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#0f0f08" },
+        { "slug": "light",  "name": "Light",  "color": "#ffffe8" },
+        { "slug": "accent", "name": "Accent", "color": "#b8b000" },
+        { "slug": "border", "name": "Border", "color": "#ecec80" }
+      ]
+    }
+  }
+}

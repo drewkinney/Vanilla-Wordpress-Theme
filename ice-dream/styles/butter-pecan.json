@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Butter Pecan",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#110e06" },
+        { "slug": "light",  "name": "Light",  "color": "#fef9e8" },
+        { "slug": "accent", "name": "Accent", "color": "#c07820" },
+        { "slug": "border", "name": "Border", "color": "#e8d890" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "color": {
+      "custom": true,
+      "customDuotone": false,
+      "defaultDuotone": false,
+      "defaultGradients": false,
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "dark",            "name": "Dark",   "color": "#0a0d12" },
+        { "slug": "body-foreground", "name": "Body",   "color": "#1a1a1a" },
+        { "slug": "muted",           "name": "Muted",  "color": "#6b6b6b" },
+        { "slug": "light",           "name": "Light",  "color": "#f5f4f0" },
+        { "slug": "border",          "name": "Border", "color": "#e3e0da" },
+        { "slug": "accent",          "name": "Accent", "color": "#111111" },
+        { "slug": "white",           "name": "White",  "color": "#ffffff" }
+      ]
+    },
+    "layout": {
+      "contentSize": "720px",
+      "wideSize": "1200px"
+    },
+    "spacing": {
+      "units": ["px", "em", "rem", "vh", "vw"]
+    },
+    "typography": {
+      "customFontSize": true,
+      "defaultFontSizes": false,
+      "fontSizes": [
+        { "slug": "micro",       "name": "Micro",       "size": "0.75rem" },
+        { "slug": "small",       "name": "Small",       "size": "0.875rem" },
+        { "slug": "body",        "name": "Body",        "size": "1.05rem" },
+        { "slug": "stat",        "name": "Stat",        "size": "clamp(3.5rem, 6.5vw, 6rem)" },
+        { "slug": "display-md",  "name": "Display MD",  "size": "clamp(2.4rem, 5.5vw, 5.5rem)" },
+        { "slug": "display-lg",  "name": "Display LG",  "size": "clamp(3.2rem, 8vw, 8rem)" },
+        { "slug": "display-xl",  "name": "Display XL",  "size": "clamp(5.5rem, 11vw, 12rem)" },
+        { "slug": "display-404", "name": "Display 404", "size": "clamp(8rem, 22vw, 20rem)" }
+      ],
+      "fontFamilies": [
+        {
+          "slug": "system",
+          "name": "System UI",
+          "fontFamily": "system-ui, -apple-system, 'Segoe UI', sans-serif"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#ffffff",
+      "text": "#1a1a1a"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--system)",
+      "fontSize":   "var(--wp--preset--font-size--body)",
+      "lineHeight": "1.78"
+    },
+    "elements": {
+      "heading": {
+        "typography": {
+          "fontWeight": "800",
+          "lineHeight": "0.93"
+        }
+      },
+      "link": {
+        "color": {
+          "text": "var(--wp--preset--color--accent)"
+        }
+      }
+    }
+  }
+}

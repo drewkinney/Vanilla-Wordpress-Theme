@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Blueberry",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#08080f" },
+        { "slug": "light",  "name": "Light",  "color": "#f4f0ff" },
+        { "slug": "accent", "name": "Accent", "color": "#4840a0" },
+        { "slug": "border", "name": "Border", "color": "#c8c0e8" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Cookie Dough",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#100d07" },
+        { "slug": "light",  "name": "Light",  "color": "#fdf8ee" },
+        { "slug": "accent", "name": "Accent", "color": "#b87820" },
+        { "slug": "border", "name": "Border", "color": "#e8d8b4" }
+      ]
+    }
+  }
+}

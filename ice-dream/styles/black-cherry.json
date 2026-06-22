@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Black Cherry",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#120810" },
+        { "slug": "light",  "name": "Light",  "color": "#fdf0f5" },
+        { "slug": "accent", "name": "Accent", "color": "#8c1a3a" },
+        { "slug": "border", "name": "Border", "color": "#e0c0cc" }
+      ]
+    }
+  }
+}

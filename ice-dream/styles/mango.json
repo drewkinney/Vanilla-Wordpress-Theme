@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Mango",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#0f0a04" },
+        { "slug": "light",  "name": "Light",  "color": "#fffbf0" },
+        { "slug": "accent", "name": "Accent", "color": "#e8900a" },
+        { "slug": "border", "name": "Border", "color": "#fce4a8" }
+      ]
+    }
+  }
+}

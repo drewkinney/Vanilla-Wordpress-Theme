@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Coconut",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#0c100e" },
+        { "slug": "light",  "name": "Light",  "color": "#f8fcf8" },
+        { "slug": "accent", "name": "Accent", "color": "#4a6858" },
+        { "slug": "border", "name": "Border", "color": "#d4e4d0" }
+      ]
+    }
+  }
+}

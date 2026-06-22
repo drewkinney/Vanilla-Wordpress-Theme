@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Matcha",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#080f0a" },
+        { "slug": "light",  "name": "Light",  "color": "#f3f8f0" },
+        { "slug": "accent", "name": "Accent", "color": "#4a7c3f" },
+        { "slug": "border", "name": "Border", "color": "#b8d4b0" }
+      ]
+    }
+  }
+}

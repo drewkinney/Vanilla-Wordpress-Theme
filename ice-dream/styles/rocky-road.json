@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Rocky Road",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#0e0a08" },
+        { "slug": "light",  "name": "Light",  "color": "#f8f4f0" },
+        { "slug": "accent", "name": "Accent", "color": "#4a2e1e" },
+        { "slug": "border", "name": "Border", "color": "#ddd0c4" }
+      ]
+    }
+  }
+}

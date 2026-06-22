@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "title": "Mint Chip",
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "dark",   "name": "Dark",   "color": "#0a120e" },
+        { "slug": "light",  "name": "Light",  "color": "#f0f9f4" },
+        { "slug": "accent", "name": "Accent", "color": "#2d7a52" },
+        { "slug": "border", "name": "Border", "color": "#c4e0d0" }
+      ]
+    }
+  }
+}

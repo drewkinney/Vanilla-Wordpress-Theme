@@ -1,0 +1,165 @@
+/*
+Theme Name: Ice Dream by NXTWRKS
+Theme URI: https://nxtwrks.com/
+Author: NXTWRKS
+Author URI: https://nxtwrks.com/
+Description: FSE block theme. 25 ice cream flavor style variations. Bootstrap 5.3. Zero build step. GPL v2.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ice-dream
+*/
+
+/* ── Fixed frosted-glass nav ─────────────────────────────────── */
+.wp-block-template-part.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+}
+.site-nav {
+  background: rgba(10,13,18,.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  height: 64px;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Push body below fixed nav ───────────────────────────────── */
+body { padding-top: 64px; }
+
+/* ── Nav brand ───────────────────────────────────────────────── */
+.site-nav .wp-block-site-title a {
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  color: #fff !important;
+  text-decoration: none;
+}
+.site-nav .wp-block-navigation a {
+  font-size: .875rem;
+  font-weight: 500;
+  color: rgba(255,255,255,.6);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 5px;
+  transition: color .15s, background .15s;
+}
+.site-nav .wp-block-navigation a:hover {
+  color: #fff;
+  background: rgba(255,255,255,.07);
+}
+
+/* ── About section pull-quote left border ────────────────────── */
+.about-pull {
+  border-left: 3px solid var(--wp--preset--color--accent);
+  padding-left: 24px;
+}
+
+/* ── Stats columns right-border dividers ─────────────────────── */
+.stat-col {
+  padding: 0 48px;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.stat-col:first-child { padding-left: 0; }
+.stat-col--last,
+.stat-col:last-child { border-right: none; }
+
+/* ── Services numbered rows ──────────────────────────────────── */
+.service-num {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: #c0bdb7;
+  min-width: 64px;
+  flex-shrink: 0;
+}
+.service-row { gap: 32px; }
+
+/* ── Client strip label divider ──────────────────────────────── */
+.client-strip-label {
+  flex-shrink: 0;
+  padding-right: 32px;
+  border-right: 1px solid var(--wp--preset--color--border);
+  margin-right: 32px;
+}
+.client-logo {
+  padding: 0 28px;
+  border-right: 1px solid var(--wp--preset--color--border);
+  line-height: 1;
+  white-space: nowrap;
+}
+.client-logo:last-child { border-right: none; }
+
+/* ── Section kicker label ────────────────────────────────────── */
+.section-kicker {
+  display: block;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+/* ── Gallery / work grid hover ───────────────────────────────── */
+.wp-block-gallery .wp-block-image img,
+.work-item img {
+  transition: transform .6s cubic-bezier(.25,.46,.45,.94);
+}
+.wp-block-gallery .wp-block-image:hover img,
+.work-item:hover img { transform: scale(1.05); }
+
+/* ── Work grid overlay ───────────────────────────────────────── */
+.work-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10,13,18,.85) 0%, rgba(10,13,18,.2) 55%, transparent 100%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.work-item:hover .work-overlay { opacity: 1; }
+
+/* ── Sponsor pills ───────────────────────────────────────────── */
+.sponsor-pill {
+  background: var(--wp--preset--color--light);
+  border: 1px solid var(--wp--preset--color--border);
+  border-radius: 6px;
+  padding: 12px 24px;
+  font-weight: 600;
+  font-size: .85rem;
+  color: var(--wp--preset--color--muted);
+  text-align: center;
+}
+
+/* ── Bootstrap button radius override ───────────────────────── */
+.btn { border-radius: 6px !important; }
+
+/* ── Footer ──────────────────────────────────────────────────── */
+.wp-block-template-part footer .col-head {
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.28);
+  margin-bottom: 18px;
+}
+.wp-block-template-part footer a { transition: color .15s; }
+.wp-block-template-part footer a:hover { color: #e6edf3; }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .site-nav { padding: 0 20px; }
+  .stats-inner,
+  .hero-inner { padding-left: 20px; padding-right: 20px; }
+  .about-text { padding: 48px 20px; }
+  .stat-col { padding: 0 20px; border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); padding-bottom: 32px; margin-bottom: 32px; }
+}

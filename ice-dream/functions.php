@@ -39,3 +39,25 @@ function ice_dream_pattern_category( $categories ) {
     return $categories;
 }
 add_filter( 'block_categories_all', 'ice_dream_pattern_category' );
+
+function ice_dream_widgets() {
+    register_sidebar( [
+        'name'          => __( 'Right Sidebar', 'ice-dream' ),
+        'id'            => 'sidebar-right',
+        'description'   => __( 'Widgets for the right-column page template.', 'ice-dream' ),
+        'before_widget' => '<div id="%1$s" class="widget %2$s">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h4 class="widget-title">',
+        'after_title'   => '</h4>',
+    ] );
+    register_sidebar( [
+        'name'          => __( 'Left Sidebar', 'ice-dream' ),
+        'id'            => 'sidebar-left',
+        'description'   => __( 'Widgets for the left-column page template.', 'ice-dream' ),
+        'before_widget' => '<div id="%1$s" class="widget %2$s">',
+        'after_widget'  => '</div>',
+        'before_title'  => '<h4 class="widget-title">',
+        'after_title'   => '</h4>',
+    ] );
+}
+add_action( 'widgets_init', 'ice_dream_widgets' );

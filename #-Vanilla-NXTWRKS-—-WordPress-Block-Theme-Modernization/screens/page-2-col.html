@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services — Northgate Digital</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    :root {
+      --blue: #111111;
+      --dark: #0d1117;
+      --body-fg: #1a1a1a;
+      --muted: #6b6b6b;
+      --light: #f5f4f0;
+      --border: #e3e0da;
+      --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: var(--font); color: var(--body-fg); margin: 0; }
+
+    /* ── Nav ──────────────────────────────────────────────── */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(10,13,18,.88);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 0 40px; height: 64px;
+      display: flex; align-items: center;
+    }
+    .nav-brand { font-size: 1rem; font-weight: 800; letter-spacing: -.025em; color: #fff; text-decoration: none; flex-shrink: 0; }
+    .nav-brand em { color: #e8e5e0; font-style: normal; }
+    .nav-links { display: flex; align-items: center; gap: 2px; margin-left: auto; list-style: none; padding: 0; margin-bottom: 0; }
+    .nav-links a { font-size: .875rem; font-weight: 500; color: rgba(255,255,255,.6); text-decoration: none; padding: 6px 14px; border-radius: 5px; transition: color .15s, background .15s; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,.07); }
+    .nav-cta { margin-left: 16px; font-size: .875rem; font-weight: 600; padding: 9px 20px; border-radius: 6px; background: #fff; color: #0a0b0c; text-decoration: none; transition: filter .15s; white-space: nowrap; }
+    .nav-cta:hover { filter: brightness(.94); color: #0a0b0c; }
+
+    /* ── Hero ─────────────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      height: 60vh; min-height: 440px;
+      overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .page-hero img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,17,23,.88) 0%, rgba(13,17,23,.2) 55%, transparent 100%);
+      z-index: 1;
+    }
+    .page-hero .hero-text {
+      position: relative; z-index: 2;
+      color: #fff; padding: 0 32px 56px; width: 100%;
+    }
+    .page-hero .breadcrumb-row {
+      font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: rgba(255,255,255,.5); margin-bottom: 18px;
+    }
+    .page-hero .breadcrumb-row a { color: rgba(255,255,255,.5); text-decoration: none; }
+    .page-hero .breadcrumb-row a:hover { color: #fff; }
+    .page-hero .breadcrumb-row span { margin: 0 8px; opacity: .4; }
+    .page-hero h1 {
+      font-size: clamp(3.2rem, 8vw, 8rem);
+      font-weight: 800; letter-spacing: -.055em; line-height: 0.94;
+      color: #fff; margin-bottom: 16px;
+    }
+    .page-hero .hero-sub { font-size: 1.05rem; color: rgba(255,255,255,.6); max-width: 420px; line-height: 1.6; margin: 0; }
+
+    /* ── Content ───────────────────────────────────────────── */
+    .page-content { line-height: 1.78; font-size: 1.05rem; color: #3a3733; }
+    .page-content p { margin-bottom: 1.3rem; }
+    .page-content h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800; letter-spacing: -.04em;
+      margin: 2.5rem 0 .75rem; color: var(--body-fg);
+    }
+    .page-content h2:first-child { margin-top: 0; }
+
+    /* ── Service photo ──────────────────────────────────────── */
+    .service-photo {
+      width: 100%;
+      aspect-ratio: 16/7;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── Sidebar ───────────────────────────────────────────── */
+    .sidebar-widget { background: var(--light); border-radius: 8px; padding: 20px; margin-bottom: 20px; border: 1px solid var(--border); }
+    .sidebar-widget h6 { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 14px; }
+    .sidebar-link { font-size: .875rem; color: #4a4640; text-decoration: none; padding: 5px 0; display: block; border-bottom: 1px solid var(--border); }
+    .sidebar-link:last-child { border-bottom: none; }
+    .sidebar-link:hover, .sidebar-link.active { color: #111; }
+    .sidebar-link.active { font-weight: 600; }
+
+    footer { background: var(--dark); padding: 72px 0 44px; color: #8b949e; }
+    footer .brand { font-size: 1.05rem; font-weight: 800; letter-spacing: -.025em; color: #e6edf3; margin-bottom: 12px; }
+    footer .brand em { color: #c0bdb7; font-style: normal; }
+    footer a { color: #8b949e; text-decoration: none; font-size: .875rem; transition: color .15s; }
+    footer a:hover { color: #e6edf3; }
+    footer .col-head { font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.28); margin-bottom: 18px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer ul li { margin-bottom: 9px; }
+    footer hr { border-color: rgba(255,255,255,.06); margin: 44px 0 26px; }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a class="nav-brand" href="front-page-v2.html">Northgate <em>Digital</em></a>
+    <ul class="nav-links">
+      <li><a href="front-page-v2.html">Home</a></li>
+      <li><a href="page.html">About</a></li>
+      <li><a class="active" href="page-2-col.html">Services</a></li>
+      <li><a href="blog.html">Blog</a></li>
+    </ul>
+    <a href="front-page-v2.html#contact" class="nav-cta">Start a project</a>
+  </nav>
+
+  <div class="page-hero">
+    <img src="https://picsum.photos/seed/nserv/1920/700" alt="Northgate Digital Services">
+    <div class="hero-text container">
+      <div class="breadcrumb-row"><a href="front-page-v2.html">Home</a><span>/</span>Services</div>
+      <h1>What<br>we do.</h1>
+      <p class="hero-sub">Strategy, design, development, and growth — fully integrated.</p>
+    </div>
+  </div>
+
+  <div class="container py-5">
+    <div class="row g-5">
+
+      <div class="col-lg-8">
+        <div class="page-content">
+
+          <h2 id="strategy">Strategy</h2>
+          <img src="https://picsum.photos/seed/strat-serv/1200/420" alt="Strategy" class="service-photo" loading="lazy">
+          <p>Brand architecture, market positioning, and go-to-market planning. We start every engagement by understanding the business problem — not the deliverable. Positioning, messaging hierarchy, and competitive differentiation are the work before the work.</p>
+
+          <h2 id="design">Design</h2>
+          <img src="https://picsum.photos/seed/design-serv/1200/420" alt="Design" class="service-photo" loading="lazy">
+          <p>UI/UX design, brand identity systems, and visual design documentation. We don't separate brand from product design — your website, your logo, your pitch deck, and your product UI should all feel like the same company made them.</p>
+
+          <h2 id="development">Development</h2>
+          <img src="https://picsum.photos/seed/dev-serv/1200/420" alt="Development" class="service-photo" loading="lazy">
+          <p>WordPress (block theme), WooCommerce, headless builds, and web applications. We're platform-agnostic where the project calls for it, but we don't over-engineer. The right tool for the problem, not the newest one on the market.</p>
+
+          <h2 id="growth">Growth</h2>
+          <img src="https://picsum.photos/seed/growth-serv/1200/420" alt="Growth" class="service-photo" loading="lazy">
+          <p>SEO, conversion rate optimization, paid acquisition, and analytics. We measure what matters — not vanity metrics. Growth work is meaningless without understanding what happens after someone clicks.</p>
+
+          <div class="mt-4 p-4 rounded-3" style="background:#f2f1ee;border:1px solid #d8d5cf;">
+            <h5 class="fw-bold mb-2" style="color:#1a1a1a;">Not sure where to start?</h5>
+            <p class="mb-3" style="color:#6b6b6b;">Most of our best engagements started with a conversation, not a scope. Tell us what you're trying to accomplish.</p>
+            <a href="front-page-v2.html#contact" class="btn" style="background:#111;color:#fff;border-color:#111;font-weight:600;">Get in touch</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="sidebar-widget">
+          <h6>Services</h6>
+          <a href="#strategy" class="sidebar-link active">Strategy</a>
+          <a href="#design" class="sidebar-link">Design</a>
+          <a href="#development" class="sidebar-link">Development</a>
+          <a href="#growth" class="sidebar-link">Growth</a>
+        </div>
+
+        <div class="sidebar-widget">
+          <h6>Engagement Types</h6>
+          <a href="#" class="sidebar-link">Full-service retainer</a>
+          <a href="#" class="sidebar-link">Project-based</a>
+          <a href="#" class="sidebar-link">Strategy audit</a>
+          <a href="#" class="sidebar-link">Design sprint</a>
+        </div>
+
+        <!-- Sidebar photo widget -->
+        <div style="border-radius:8px;overflow:hidden;margin-bottom:20px;position:relative;">
+          <img src="https://picsum.photos/seed/cta-serv/600/400" alt="" loading="lazy" style="width:100%;display:block;aspect-ratio:3/2;object-fit:cover;">
+          <div style="position:absolute;inset:0;background:rgba(13,17,23,.72);display:flex;flex-direction:column;justify-content:center;padding:24px;">
+            <h6 style="color:#fff;font-weight:700;margin-bottom:8px;">Start here</h6>
+            <p style="color:rgba(255,255,255,.7);font-size:.85rem;margin-bottom:16px;line-height:1.5;">30-minute call. No obligation. We'll tell you if it's not the right fit.</p>
+            <a href="front-page-v2.html#contact" class="btn btn-sm fw-medium" style="background:#fff;color:#0a0b0c;border-color:#fff;">Schedule a call</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <div style="max-width:1200px;margin:0 auto;padding:0 40px;">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;">
+        <div>
+          <div class="brand">Northgate <em>Digital</em></div>
+          <p style="font-size:.875rem;line-height:1.68;max-width:240px;">Digital strategy and creative execution for ambitious teams in Charlotte and beyond.</p>
+          <div style="display:flex;gap:20px;margin-top:22px;">
+            <a href="#">LinkedIn</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+          </div>
+        </div>
+        <div>
+          <div class="col-head">Services</div>
+          <ul>
+            <li><a href="#">Brand Strategy</a></li>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Development</a></li>
+            <li><a href="#">Growth & SEO</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-head">Company</div>
+          <ul>
+            <li><a href="front-page-v2.html">Home</a></li>
+            <li><a href="page.html">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="page-2-col.html">Services</a></li>
+            <li><a href="front-page-v2.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-head">Contact</div>
+          <address style="font-style:normal;font-size:.875rem;line-height:1.9;">
+            <a href="mailto:hello@northgate.digital">hello@northgate.digital</a><br>
+            <a href="tel:+17045550142">+1 704 555 0142</a><br>
+            Charlotte, NC 28202
+          </address>
+        </div>
+      </div>
+      <hr>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <p style="margin:0;font-size:.78rem;">© 2025 Northgate Digital. All rights reserved.</p>
+        <p style="margin:0;font-size:.78rem;">Theme: <a href="#">Vanilla NXTWRKS</a> — Powered by <a href="#">NXTWRKS</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

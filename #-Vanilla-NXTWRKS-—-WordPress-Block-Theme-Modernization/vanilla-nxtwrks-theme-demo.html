@@ -1,0 +1,230 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vanilla NXTWRKS — Theme Preview</title>
+  <style>
+    :root {
+      --shell: #0d1117;
+      --sidebar: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #0d6efd;
+      --accent-dim: rgba(13,110,253,.15);
+      --accent-border: rgba(13,110,253,.3);
+      --pro: #e3a008;
+      --pro-dim: rgba(227,160,8,.12);
+      --pro-border: rgba(227,160,8,.28);
+      --green: #3fb950;
+      --topbar: 52px;
+      --sidebar-w: 252px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      display: flex;
+      flex-direction: column;
+      background: var(--shell);
+      color: var(--text);
+      font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      height: var(--topbar);
+      background: var(--sidebar);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .logo { font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: var(--text); }
+    .logo em { color: var(--accent); font-style: normal; }
+    .chip { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; }
+    .chip-free { background: var(--accent-dim); border: 1px solid var(--accent-border); color: #58a6ff; }
+    .topbar-spacer { flex: 1; }
+    .topbar-meta { font-size: 11px; color: var(--muted); letter-spacing: .01em; }
+    .btn-upgrade {
+      font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 5px;
+      background: var(--pro); color: #000; border: none; cursor: pointer;
+      text-decoration: none; letter-spacing: .01em; transition: filter .15s;
+    }
+    .btn-upgrade:hover { filter: brightness(1.1); }
+
+    .layout { display: flex; flex: 1; overflow: hidden; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .s-section { padding: 16px 14px 8px; }
+    .s-heading { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 6px; }
+    .tpl-item {
+      display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+      border-radius: 5px; cursor: pointer; font-size: 12.5px; color: var(--text);
+      transition: background .1s; user-select: none;
+    }
+    .tpl-item:hover { background: rgba(255,255,255,.05); }
+    .tpl-item.active { background: var(--accent-dim); color: #58a6ff; }
+    .tpl-item svg { opacity: .55; flex-shrink: 0; }
+    .tpl-item.active svg { opacity: 1; }
+    .pro-tag {
+      margin-left: auto; font-size: 9px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; padding: 1px 5px; border-radius: 3px;
+      background: var(--pro-dim); border: 1px solid var(--pro-border); color: var(--pro); flex-shrink: 0;
+    }
+    .s-divider { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
+    .feat-item { display: flex; align-items: flex-start; gap: 7px; font-size: 12px; color: var(--muted); padding: 3px 0; line-height: 1.4; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+    .dot-green { background: var(--green); }
+    .dot-pro { background: var(--pro); }
+    .pro-box { margin: 4px 14px 16px; background: var(--pro-dim); border: 1px solid var(--pro-border); border-radius: 7px; padding: 12px; }
+    .pro-box-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--pro); margin-bottom: 8px; }
+
+    .preview { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: #010409; }
+    .address-bar {
+      height: 38px; background: #010409; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; padding: 0 12px; gap: 10px; flex-shrink: 0;
+    }
+    .traffic { display: flex; gap: 5px; }
+    .traffic span { width: 10px; height: 10px; border-radius: 50%; }
+    .t-red { background: #ff5f57; } .t-yellow { background: #febc2e; } .t-green { background: #28c840; }
+    .url-pill {
+      flex: 1; background: rgba(255,255,255,.04); border: 1px solid var(--border);
+      border-radius: 5px; padding: 3px 12px;
+      font: 11px/1.5 ui-monospace, 'SF Mono', Menlo, monospace; color: var(--muted); text-align: center;
+    }
+    .preview iframe { flex: 1; width: 100%; height: 100%; border: none; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <span class="logo">Vanilla <em>NXTWRKS</em></span>
+    <span class="chip chip-free">Free</span>
+    <span class="topbar-spacer"></span>
+    <span class="topbar-meta">Bootstrap 5.3 · FSE Block Theme</span>
+    <a href="#" class="btn-upgrade">★ Upgrade to Pro</a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+
+      <div class="s-section">
+        <div class="s-heading">Templates — Free</div>
+        <div class="tpl-item active" data-src="screens/front-page.html">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5v-5h3v5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L8.354 1.146z"/></svg>
+          Front Page
+        </div>
+        <div class="tpl-item" data-src="screens/blog.html">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M5 4a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm-.5 2.5A.5.5 0 0 1 5 6h6a.5.5 0 0 1 0 1H5a.5.5 0 0 1-.5-.5zM5 8a.5.5 0 0 0 0 1h6a.5.5 0 0 0 0-1H5zm0 2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1H5z"/><path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2zm10-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1z"/></svg>
+          Blog Index
+        </div>
+        <div class="tpl-item" data-src="screens/single.html">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 3a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h13zm-13-1A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h13a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 14.5 2h-13z"/><path d="M3 5.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5zM3 8a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 8zm0 2.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 0 1h-6a.5.5 0 0 1-.5-.5z"/></svg>
+          Single Post
+        </div>
+        <div class="tpl-item" data-src="screens/page.html">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 0h5.293A1 1 0 0 1 10 .293L13.707 4a1 1 0 0 1 .293.707V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm5.5 1.5v2a1 1 0 0 0 1 1h2L9.5 1.5z"/></svg>
+          Static Page
+        </div>
+        <div class="tpl-item" data-src="screens/page-2-col.html">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 3a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3zm5-1v12h9a1 1 0 0 0 1-1V3a1 1 0 0 0-1-1H5zm-1 0H2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2V2z"/></svg>
+          Page — 2 Col
+        </div>
+        <div class="tpl-item" data-src="screens/404.html">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.146.146 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.163.163 0 0 1-.054.06.116.116 0 0 1-.066.017H1.146a.115.115 0 0 1-.066-.017.163.163 0 0 1-.054-.06.176.176 0 0 1 .002-.183L7.884 2.073a.147.147 0 0 1 .054-.057z"/></svg>
+          404 Error
+        </div>
+      </div>
+
+      <hr class="s-divider">
+
+      <div class="s-section">
+        <div class="s-heading">Templates — Pro</div>
+        <div class="tpl-item" style="opacity:.45;cursor:not-allowed;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 1h8l3 3v10H1V4l3-3z"/></svg>
+          Landing Page <span class="pro-tag">Pro</span>
+        </div>
+        <div class="tpl-item" style="opacity:.45;cursor:not-allowed;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1z"/></svg>
+          Coming Soon <span class="pro-tag">Pro</span>
+        </div>
+        <div class="tpl-item" style="opacity:.45;cursor:not-allowed;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1h12a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></svg>
+          Events (CPT) <span class="pro-tag">Agency</span>
+        </div>
+        <div class="tpl-item" style="opacity:.45;cursor:not-allowed;">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4z"/></svg>
+          WooCommerce <span class="pro-tag">Agency</span>
+        </div>
+      </div>
+
+      <hr class="s-divider">
+
+      <div class="s-section">
+        <div class="s-heading">Free Tier</div>
+        <div class="feat-item"><span class="dot dot-green"></span>Bootstrap 5.3 via CDN</div>
+        <div class="feat-item"><span class="dot dot-green"></span>theme.json design tokens</div>
+        <div class="feat-item"><span class="dot dot-green"></span>6 block patterns</div>
+        <div class="feat-item"><span class="dot dot-green"></span>11 page templates</div>
+        <div class="feat-item"><span class="dot dot-green"></span>Posts-as-blocks workflow</div>
+        <div class="feat-item"><span class="dot dot-green"></span>GPL v2 · GitHub issues</div>
+      </div>
+
+      <div class="pro-box">
+        <div class="pro-box-title">★ Pro & Agency</div>
+        <div class="feat-item"><span class="dot dot-pro"></span>White-label attribution off</div>
+        <div class="feat-item"><span class="dot dot-pro"></span>18 pro block patterns</div>
+        <div class="feat-item"><span class="dot dot-pro"></span>Style variations (dark/editorial/bold)</div>
+        <div class="feat-item"><span class="dot dot-pro"></span>Block locking + Client Mode</div>
+        <div class="feat-item"><span class="dot dot-pro"></span>CPT scaffolding</div>
+        <div class="feat-item"><span class="dot dot-pro"></span>WooCommerce templates</div>
+        <div class="feat-item"><span class="dot dot-pro"></span>Vite build pipeline</div>
+        <div style="margin-top:10px;">
+          <a href="#" class="btn-upgrade" style="display:block;text-align:center;padding:7px;text-decoration:none;border-radius:5px;font-size:12px;">View Pro Plans →</a>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="preview">
+      <div class="address-bar">
+        <div class="traffic">
+          <span class="t-red"></span><span class="t-yellow"></span><span class="t-green"></span>
+        </div>
+        <div class="url-pill" id="url-pill">screens/front-page.html</div>
+      </div>
+      <iframe src="screens/front-page.html" id="preview-frame" title="Theme preview" loading="lazy"></iframe>
+    </main>
+  </div>
+
+  <script>
+    const items = document.querySelectorAll('.tpl-item[data-src]');
+    const frame = document.getElementById('preview-frame');
+    const urlPill = document.getElementById('url-pill');
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        items.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        frame.src = item.dataset.src;
+        urlPill.textContent = item.dataset.src;
+      });
+    });
+  </script>
+
+</body>
+</html>

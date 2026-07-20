@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northgate Digital — Digital Strategy & Creative Execution</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    :root {
+      --blue: #111111;
+      --dark: #0a0d12;
+      --body-fg: #1a1a1a;
+      --muted: #6b6b6b;
+      --light: #f5f4f0;
+      --border: #e3e0da;
+      --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: var(--font); color: var(--body-fg); margin: 0; }
+
+    /* ── Nav ─────────────────────────────────────────────────────── */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: rgba(10,13,18,.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+    }
+    .nav-brand {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -.025em;
+      color: #fff;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-brand em { color: #e8e5e0; font-style: normal; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: auto;
+      list-style: none;
+      padding: 0;
+      margin-bottom: 0;
+    }
+    .nav-links a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.6);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 5px;
+      transition: color .15s, background .15s;
+    }
+    .nav-links a:hover { color: #fff; background: rgba(255,255,255,.07); }
+    .nav-cta {
+      margin-left: 16px;
+      font-size: .875rem;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 6px;
+      background: #fff;
+      color: #0a0b0c;
+      text-decoration: none;
+      transition: filter .15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { filter: brightness(.94); color: #0a0b0c; }
+
+    /* ── Hero ────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10,13,18,.97) 0%,
+        rgba(10,13,18,.72) 42%,
+        rgba(10,13,18,.35) 100%
+      );
+      z-index: 1;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 40px 108px;
+      width: 100%;
+    }
+    .hero-services-line {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.45);
+      margin-bottom: 32px;
+    }
+    .hero-services-line span { color: rgba(255,255,255,.3); margin: 0 10px; font-size: .6rem; }
+    .hero h1 {
+      font-size: clamp(5.5rem, 11vw, 12rem);
+      font-weight: 800;
+      letter-spacing: -.058em;
+      line-height: 0.93;
+      color: #fff;
+      margin-bottom: 40px;
+    }
+    .hero h1 em { font-style: normal; color: rgba(255,255,255,.72); }
+    .hero-lead {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.65);
+      max-width: 460px;
+      line-height: 1.75;
+      margin-bottom: 48px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 80px; }
+    .btn-hero-primary {
+      font-size: .95rem;
+      font-weight: 600;
+      padding: 13px 30px;
+      border-radius: 6px;
+      background: #fff;
+      color: #0a0b0c;
+      text-decoration: none;
+      transition: filter .15s;
+    }
+    .btn-hero-primary:hover { filter: brightness(.94); color: #0a0b0c; }
+    .btn-hero-ghost {
+      font-size: .95rem;
+      font-weight: 600;
+      padding: 13px 30px;
+      border-radius: 6px;
+      background: transparent;
+      color: rgba(255,255,255,.8);
+      border: 1.5px solid rgba(255,255,255,.28);
+      text-decoration: none;
+      transition: border-color .15s, background .15s, color .15s;
+    }
+    .btn-hero-ghost:hover { border-color: rgba(255,255,255,.65); color: #fff; background: rgba(255,255,255,.06); }
+    .hero-scroll {
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.28);
+    }
+
+    /* ── Client strip ────────────────────────────────────────────── */
+    .client-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .client-strip-label {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #b0aca5;
+      flex-shrink: 0;
+      padding-right: 32px;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+      margin-right: 0;
+    }
+    .client-logos { display: flex; align-items: center; flex: 1; }
+    .client-logo {
+      font-size: .875rem;
+      font-weight: 700;
+      color: #c8c4bc;
+      letter-spacing: -.01em;
+      padding: 0 28px;
+      border-right: 1px solid var(--border);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .client-logo:last-child { border-right: none; }
+
+    /* ── Stats row ───────────────────────────────────────────────── */
+    .stats-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .stats-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .stats-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,13,18,.91);
+      z-index: 1;
+    }
+    .stats-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 96px 40px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .stat-col {
+      padding: 0 48px;
+      border-right: 1px solid rgba(255,255,255,.08);
+    }
+    .stat-col:first-child { padding-left: 0; }
+    .stat-col:last-child { border-right: none; }
+    .stat-number {
+      font-size: clamp(3.5rem, 6.5vw, 6rem);
+      font-weight: 800;
+      letter-spacing: -.055em;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .stat-number em { font-style: normal; color: rgba(255,255,255,.5); }
+    .stat-label { font-size: .9rem; color: rgba(255,255,255,.5); font-weight: 500; line-height: 1.4; }
+
+    /* ── Section label ───────────────────────────────────────────── */
+    .section-kicker {
+      display: block;
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 20px;
+    }
+
+    /* ── About ───────────────────────────────────────────────────── */
+    .about-section {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .about-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      align-items: stretch;
+      min-height: 600px;
+    }
+    .about-text {
+      padding: 96px 80px 96px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .about-body {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.78;
+      margin-bottom: 0;
+    }
+    .about-pull {
+      font-size: clamp(1.7rem, 3.2vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+      color: var(--body-fg);
+      border-left: 3px solid var(--blue);
+      padding-left: 24px;
+      margin-bottom: 40px;
+    }
+    .about-photo {
+      overflow: hidden;
+      position: relative;
+    }
+    .about-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease;
+    }
+    .about-photo:hover img { transform: scale(1.03); }
+
+    /* ── Services ────────────────────────────────────────────────── */
+    .services-section {
+      background: var(--light);
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 56px;
+    }
+    .services-title {
+      font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1.0;
+      color: var(--body-fg);
+      margin: 0;
+    }
+    .view-all-link {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .view-all-link:hover { text-decoration: underline; }
+    .service-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      align-items: baseline;
+      gap: 0 32px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+    .service-row:last-child { border-bottom: 1px solid var(--border); }
+    .service-num {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: #c0bdb7;
+      font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    }
+    .service-body h3 {
+      font-size: clamp(1.4rem, 2.2vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      color: var(--body-fg);
+      margin-bottom: 10px;
+    }
+    .service-body p {
+      font-size: .95rem;
+      color: var(--muted);
+      max-width: 540px;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .service-link {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity .15s;
+    }
+    .service-link:hover { opacity: .6; }
+
+    /* ── Work grid ───────────────────────────────────────────────── */
+    .work-section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+    }
+    .work-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 40px;
+    }
+    .section-title {
+      font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -.05em;
+      line-height: 1.0;
+      color: var(--body-fg);
+      margin: 0;
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .work-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #eceae6;
+    }
+    .work-thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.25,.46,.45,.94);
+    }
+    .work-item:hover .work-thumb { transform: scale(1.05); }
+    .work-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,13,18,.85) 0%, rgba(10,13,18,.2) 55%, transparent 100%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .work-item:hover .work-overlay { opacity: 1; }
+    .work-meta {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 32px;
+      transform: translateY(6px);
+      transition: transform .3s;
+    }
+    .work-item:hover .work-meta { transform: translateY(0); }
+    .work-cat {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 6px;
+    }
+    .work-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -.015em;
+      color: #fff;
+    }
+
+    /* ── Testimonial ─────────────────────────────────────────────── */
+    .testimonial-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .testimonial-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .testimonial-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,13,18,.92);
+      z-index: 1;
+    }
+    .testimonial-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 112px 40px;
+    }
+    .testimonial-section .section-kicker { color: rgba(255,255,255,.55); }
+    .testimonial-quote {
+      font-size: clamp(2rem, 4.2vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.14;
+      color: #fff;
+      max-width: 900px;
+      margin-bottom: 52px;
+    }
+    .testimonial-quote em { font-style: normal; color: rgba(255,255,255,.78); }
+    .testimonial-attr { display: flex; align-items: center; gap: 18px; }
+    .t-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .t-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .t-name { font-size: .95rem; font-weight: 700; color: #e6edf3; }
+    .t-role { font-size: .8rem; color: #8b949e; }
+    .testimonial-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,.08);
+      margin: 72px 0;
+    }
+    .mini-testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .mini-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px;
+      padding: 32px;
+    }
+    .mini-stars { color: #c8b890; font-size: .85rem; letter-spacing: 2px; margin-bottom: 16px; }
+    .mini-quote { font-size: .9rem; color: rgba(255,255,255,.72); line-height: 1.68; margin-bottom: 22px; }
+    .mini-author { font-size: .8rem; font-weight: 600; color: #8b949e; }
+
+    /* ── CTA ─────────────────────────────────────────────────────── */
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .cta-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,11,12,.93);
+      z-index: 1;
+    }
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 120px 40px;
+    }
+    .cta-section h2 {
+      font-size: clamp(4rem, 9vw, 9rem);
+      font-weight: 800;
+      letter-spacing: -.058em;
+      line-height: 0.93;
+      color: #fff;
+      margin-bottom: 48px;
+    }
+    .cta-sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.65);
+      max-width: 420px;
+      line-height: 1.72;
+      margin-bottom: 44px;
+    }
+    .btn-cta-white {
+      font-size: .95rem;
+      font-weight: 700;
+      padding: 13px 30px;
+      border-radius: 6px;
+      background: #fff;
+      color: #0a0b0c;
+      text-decoration: none;
+      transition: filter .15s;
+    }
+    .btn-cta-white:hover { filter: brightness(.94); }
+    .btn-cta-ghost {
+      font-size: .95rem;
+      font-weight: 600;
+      padding: 13px 30px;
+      border-radius: 6px;
+      background: transparent;
+      color: rgba(255,255,255,.8);
+      border: 1.5px solid rgba(255,255,255,.35);
+      text-decoration: none;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-cta-ghost:hover { border-color: #fff; color: #fff; }
+
+    /* ── Footer ──────────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      padding: 72px 0 44px;
+      color: #8b949e;
+    }
+    footer .brand { font-size: 1.05rem; font-weight: 800; letter-spacing: -.025em; color: #e6edf3; margin-bottom: 12px; }
+    footer .brand em { color: #c0bdb7; font-style: normal; }
+    footer a { color: #8b949e; text-decoration: none; font-size: .875rem; transition: color .15s; }
+    footer a:hover { color: #e6edf3; }
+    footer .col-head { font-size: .62rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.28); margin-bottom: 18px; }
+    footer ul { list-style: none; padding: 0; margin: 0; }
+    footer ul li { margin-bottom: 9px; }
+    footer hr { border-color: rgba(255,255,255,.06); margin: 44px 0 26px; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ───────────────────────────────────────────────────────── -->
+  <nav class="site-nav">
+    <a class="nav-brand" href="front-page-v2.html">Northgate <em>Digital</em></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Start a project</a>
+  </nav>
+
+  <!-- ── Hero ──────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <img src="https://picsum.photos/seed/northgate-hero-city/1920/1080" alt="" class="hero-bg" loading="eager">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-services-line">
+        Web Design <span>/</span> Development <span>/</span> Brand Strategy <span>/</span> Growth
+      </div>
+      <h1>Digital that moves<br><em>the needle.</em></h1>
+      <p class="hero-lead">We build websites and digital experiences for companies ready to grow — brand-driven, conversion-tested, built to last.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-hero-primary">View our work</a>
+        <a href="#contact" class="btn-hero-ghost">Talk to us →</a>
+      </div>
+      <div class="hero-scroll">Scroll ↓</div>
+    </div>
+  </section>
+
+  <!-- ── Client strip ──────────────────────────────────────────────── -->
+  <div class="client-strip">
+    <div class="client-strip-label">Trusted by</div>
+    <div class="client-logos">
+      <div class="client-logo">Revive Co.</div>
+      <div class="client-logo">Verdant</div>
+      <div class="client-logo">Clearpath</div>
+      <div class="client-logo">Axon AI</div>
+      <div class="client-logo">Harbor Labs</div>
+      <div class="client-logo">Meridian</div>
+      <div class="client-logo">Provident</div>
+    </div>
+  </div>
+
+  <!-- ── Stats ─────────────────────────────────────────────────────── -->
+  <section class="stats-section">
+    <img src="https://picsum.photos/seed/northgate-stats-bg/1920/600" alt="" class="stats-bg">
+    <div class="stats-overlay"></div>
+    <div class="stats-inner">
+      <div class="stats-row">
+        <div class="stat-col">
+          <div class="stat-number">140<em>+</em></div>
+          <div class="stat-label">Projects delivered</div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-number">7</div>
+          <div class="stat-label">Years in business</div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-number">4<em>.8</em></div>
+          <div class="stat-label">Google rating</div>
+        </div>
+        <div class="stat-col">
+          <div class="stat-number">12</div>
+          <div class="stat-label">Digital specialists</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ─────────────────────────────────────────────────────── -->
+  <section class="about-section" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-kicker">About Northgate Digital</span>
+        <div class="about-pull">
+          "We don't design websites. We design the experience of becoming your customer."
+        </div>
+        <p class="about-body">Founded in Charlotte, NC in 2018, Northgate Digital builds digital presences for brands that mean it. We sit at the edge of design and engineering — equal parts visual thinking and technical execution.</p>
+        <br>
+        <p class="about-body">Every engagement starts with the business problem, not the deliverable. One team from discovery to launch.</p>
+      </div>
+      <div class="about-photo">
+        <img src="https://picsum.photos/seed/northgate-office-team/800/900" alt="Northgate Digital team">
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services ──────────────────────────────────────────────────── -->
+  <section class="services-section" id="services">
+    <div style="max-width:1200px;margin:0 auto;padding:0 40px;">
+      <div class="services-header">
+        <div>
+          <span class="section-kicker">What we do</span>
+          <h2 class="services-title">Our services</h2>
+        </div>
+        <a href="#contact" class="view-all-link">All services →</a>
+      </div>
+
+      <div class="service-row">
+        <div class="service-num">01</div>
+        <div class="service-body">
+          <h3>Brand Strategy</h3>
+          <p>Architecture, positioning, messaging hierarchy, and visual identity. We define who you are before we design anything.</p>
+        </div>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+      <div class="service-row">
+        <div class="service-num">02</div>
+        <div class="service-body">
+          <h3>Web Design & UX</h3>
+          <p>Interfaces built on real user behavior, not design trends. Prototyped, tested, and iterated before a single line of production code gets written.</p>
+        </div>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+      <div class="service-row">
+        <div class="service-num">03</div>
+        <div class="service-body">
+          <h3>WordPress Development</h3>
+          <p>FSE block themes, WooCommerce builds, headless architecture. Production-grade code with full Site Editor control for your content team.</p>
+        </div>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+      <div class="service-row">
+        <div class="service-num">04</div>
+        <div class="service-body">
+          <h3>Growth & SEO</h3>
+          <p>Technical SEO, content strategy, and conversion rate optimization — the unglamorous work that compounds over time.</p>
+        </div>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+
+      <div class="service-row">
+        <div class="service-num">05</div>
+        <div class="service-body">
+          <h3>Ongoing Support</h3>
+          <p>Retainer-based maintenance, performance monitoring, and design iterations. We stay in it after launch.</p>
+        </div>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Work grid ──────────────────────────────────────────────────── -->
+  <section class="work-section" id="work">
+    <div style="max-width:1200px;margin:0 auto;padding:0 40px;">
+      <div class="work-header">
+        <div>
+          <span class="section-kicker">Selected projects</span>
+          <h2 class="section-title">Recent work</h2>
+        </div>
+        <a href="blog.html" class="view-all-link">View all →</a>
+      </div>
+
+      <div class="work-grid">
+        <div class="work-item">
+          <img src="https://picsum.photos/seed/revive-bakehouse/800/500" alt="Revive Bakehouse" class="work-thumb">
+          <div class="work-overlay"></div>
+          <div class="work-meta">
+            <div class="work-cat">Brand Identity</div>
+            <div class="work-title">Revive Bakehouse</div>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <img src="https://picsum.photos/seed/verdant-apparel/800/500" alt="Verdant Apparel" class="work-thumb">
+          <div class="work-overlay"></div>
+          <div class="work-meta">
+            <div class="work-cat">E-Commerce</div>
+            <div class="work-title">Verdant Apparel</div>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <img src="https://picsum.photos/seed/clearpath-logistics/800/500" alt="Clearpath Logistics" class="work-thumb">
+          <div class="work-overlay"></div>
+          <div class="work-meta">
+            <div class="work-cat">Web Application</div>
+            <div class="work-title">Clearpath Logistics</div>
+          </div>
+        </div>
+
+        <div class="work-item">
+          <img src="https://picsum.photos/seed/axon-intelligence/800/500" alt="Axon Intelligence" class="work-thumb">
+          <div class="work-overlay"></div>
+          <div class="work-meta">
+            <div class="work-cat">Marketing Site</div>
+            <div class="work-title">Axon Intelligence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonial ────────────────────────────────────────────────── -->
+  <section class="testimonial-section">
+    <img src="https://picsum.photos/seed/office-meeting-room/1920/1000" alt="" class="testimonial-bg">
+    <div class="testimonial-overlay"></div>
+    <div class="testimonial-inner">
+      <span class="section-kicker">Client results</span>
+      <blockquote class="testimonial-quote">
+        "Northgate rewrote our entire web presence in six weeks. Traffic up 60%, bounce rate cut in half. The team understood what we were trying to accomplish before we even finished explaining it. <em>That amount of caring meant everything.</em>"
+      </blockquote>
+      <div class="testimonial-attr">
+        <div class="t-avatar">
+          <img src="https://picsum.photos/seed/maria-reyes/100/100" alt="Maria Reyes">
+        </div>
+        <div>
+          <div class="t-name">Maria Reyes</div>
+          <div class="t-role">Founder, Revive Bakehouse</div>
+        </div>
+      </div>
+
+      <hr class="testimonial-divider">
+
+      <div class="mini-testimonials">
+        <div class="mini-card">
+          <div class="mini-stars">★★★★★</div>
+          <p class="mini-quote">"Handed over a confusing brief and got back a site that made us look like a $10M company. On time, zero drama."</p>
+          <div class="mini-author">David Chen — Axon Intelligence</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-stars">★★★★★</div>
+          <p class="mini-quote">"The WooCommerce build handles 5,000+ SKUs without a hiccup. They know what they're doing at scale."</p>
+          <div class="mini-author">Sasha Park — Verdant Apparel</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-stars">★★★★★</div>
+          <p class="mini-quote">"Our content team can actually edit the site now. That alone was worth every dollar."</p>
+          <div class="mini-author">Tom Ewing — Harbor Labs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ───────────────────────────────────────────────────────── -->
+  <section class="cta-section" id="contact">
+    <img src="https://picsum.photos/seed/northgate-cta-office/1920/800" alt="" class="cta-bg">
+    <div class="cta-overlay"></div>
+    <div class="cta-inner">
+      <h2>Ready to build<br>something real?</h2>
+      <p class="cta-sub">No long decks. No agency theater. Just a direct conversation about your project and what it actually needs.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="mailto:hello@northgate.digital" class="btn-cta-white">hello@northgate.digital</a>
+        <a href="tel:+17045550142" class="btn-cta-ghost">+1 704 555 0142</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ────────────────────────────────────────────────────── -->
+  <footer>
+    <div style="max-width:1200px;margin:0 auto;padding:0 40px;">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;">
+        <div>
+          <div class="brand">Northgate <em>Digital</em></div>
+          <p style="font-size:.875rem;line-height:1.68;max-width:240px;">Digital strategy and creative execution for ambitious teams in Charlotte and beyond.</p>
+          <div style="display:flex;gap:20px;margin-top:22px;">
+            <a href="#">LinkedIn</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+          </div>
+        </div>
+        <div>
+          <div class="col-head">Services</div>
+          <ul>
+            <li><a href="#">Brand Strategy</a></li>
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">Development</a></li>
+            <li><a href="#">Growth & SEO</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-head">Company</div>
+          <ul>
+            <li><a href="front-page-v2.html">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="col-head">Contact</div>
+          <address style="font-style:normal;font-size:.875rem;line-height:1.9;">
+            <a href="mailto:hello@northgate.digital">hello@northgate.digital</a><br>
+            <a href="tel:+17045550142">+1 704 555 0142</a><br>
+            Charlotte, NC 28202
+          </address>
+        </div>
+      </div>
+      <hr>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <p style="margin:0;font-size:.78rem;">© 2025 Northgate Digital. All rights reserved.</p>
+        <p style="margin:0;font-size:.78rem;">
+          Theme: <a href="#">Vanilla NXTWRKS</a> — Powered by <a href="#">NXTWRKS</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

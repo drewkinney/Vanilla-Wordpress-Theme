@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northgate Digital — Digital Strategy & Creative Execution</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    :root {
+      --bs-primary: #0d6efd;
+      --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    body { font-family: var(--font); }
+
+    /* ── Navbar ─────────────────────────────────────────── */
+    .navbar-brand strong { letter-spacing: -.02em; }
+    .navbar { box-shadow: 0 1px 0 #e9ecef; }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero {
+      background: #0d1117;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0 90px;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .hero-glow {
+      position: absolute;
+      top: -150px;
+      right: -80px;
+      width: 560px;
+      height: 560px;
+      background: radial-gradient(circle, rgba(13,110,253,.18), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute;
+      bottom: -100px;
+      left: -60px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(13,202,240,.08), transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #58a6ff;
+      background: rgba(13,110,253,.12);
+      border: 1px solid rgba(13,110,253,.25);
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #58a6ff;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: #58a6ff; }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: #8b949e;
+      max-width: 420px;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+    .hero-mockup {
+      background: linear-gradient(145deg, #161b22 0%, #0d1117 100%);
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.1);
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.5);
+    }
+    .mockup-bar {
+      background: #1c2128;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .mockup-url {
+      flex: 1;
+      height: 18px;
+      background: rgba(255,255,255,.05);
+      border-radius: 4px;
+      margin: 0 8px;
+    }
+    .mockup-body {
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .mockup-banner {
+      height: 64px;
+      background: linear-gradient(90deg, #0d3d87 0%, #1a56c4 100%);
+      border-radius: 5px;
+      opacity: .85;
+    }
+    .mockup-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .mockup-card {
+      height: 52px;
+      border-radius: 5px;
+      background: #1c2a3a;
+    }
+    .mockup-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+    }
+    .mockup-block { height: 80px; border-radius: 5px; background: #1a2535; }
+    .mockup-block-sm { height: 80px; border-radius: 5px; background: #162030; }
+
+    /* ── Section labels (developer hints) ──────────────── */
+    .pattern-label {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #0d6efd;
+      opacity: .7;
+      margin-bottom: 4px;
+    }
+
+    /* ── Services ───────────────────────────────────────── */
+    .service-card {
+      padding: 28px 24px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #e9ecef;
+      height: 100%;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .service-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      transform: translateY(-2px);
+    }
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+
+    /* ── Featured posts ─────────────────────────────────── */
+    .post-thumb {
+      aspect-ratio: 16/9;
+      border-radius: 6px 6px 0 0;
+    }
+    .card { border: none; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+    .card:hover { box-shadow: 0 6px 24px rgba(0,0,0,.1); }
+    .card .card-body { padding: 20px; }
+
+    /* ── Gallery ────────────────────────────────────────── */
+    .gallery-item {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgba(0,0,0,.12);
+    }
+
+    /* ── Sponsors ───────────────────────────────────────── */
+    .sponsor-pill {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-weight: 600;
+      font-size: .85rem;
+      color: #6c757d;
+      letter-spacing: .01em;
+      text-align: center;
+    }
+
+    /* ── CTA ─────────────────────────────────────────────── */
+    .cta-section {
+      background: #0d6efd;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* ── Footer ─────────────────────────────────────────── */
+    footer a { text-decoration: none; }
+    footer a:hover { color: #fff !important; }
+    .attribution { font-size: .8rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navbar (header.html template part) ────────────────────── -->
+  <nav class="navbar navbar-expand-lg bg-white sticky-top navbar-light">
+    <div class="container">
+      <a class="navbar-brand" href="front-page.html">
+        <strong style="letter-spacing:-.02em;font-size:1.1rem;">Northgate <span class="text-primary">Digital</span></strong>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link fw-medium" href="front-page.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link fw-medium" href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-primary ms-lg-3 btn-sm px-4 py-2">Start a project</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-eyebrow">Digital Agency · Charlotte, NC</div>
+          <h1>Strategy meets<br><span>execution.</span></h1>
+          <p class="hero-sub">Digital experiences built to convert — brand, web, and growth for ambitious teams ready to move.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#work" class="btn btn-primary btn-lg px-4">View our work</a>
+            <a href="#contact" class="btn btn-outline-light btn-lg px-4">Get in touch</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-mockup">
+            <div class="mockup-bar">
+              <div class="mockup-dot" style="background:#ff5f57;"></div>
+              <div class="mockup-dot" style="background:#febc2e;"></div>
+              <div class="mockup-dot" style="background:#28c840;"></div>
+              <div class="mockup-url"></div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-banner"></div>
+              <div class="mockup-cards">
+                <div class="mockup-card" style="background:#1a3360;"></div>
+                <div class="mockup-card" style="background:#1a3a28;"></div>
+                <div class="mockup-card" style="background:#2a1a3a;"></div>
+                <div class="mockup-card" style="background:#3a3010;"></div>
+              </div>
+              <div class="mockup-row">
+                <div class="mockup-block"></div>
+                <div class="mockup-block-sm"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+                <div style="height:36px;background:#1c2535;border-radius:4px;"></div>
+                <div style="height:36px;background:#1c2535;border-radius:4px;"></div>
+                <div style="height:36px;background:#1c2535;border-radius:4px;"></div>
+                <div style="height:36px;background:#1c2535;border-radius:4px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Services — front-info.php pattern ─────────────────────── -->
+  <section class="py-5 bg-light">
+    <div class="container py-3">
+      <div class="text-center mb-5">
+        <div class="pattern-label">Pattern — front-info</div>
+        <h2 class="fw-bold mb-2">What we do</h2>
+        <p class="text-secondary" style="max-width:420px;margin:0 auto;">Four disciplines, one team. We don't hand off strategy to a different agency.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-sm-6 col-md-3">
+          <div class="service-card">
+            <div class="service-icon bg-primary bg-opacity-10 text-primary">◈</div>
+            <h5 class="fw-semibold mb-2">Strategy</h5>
+            <p class="text-secondary small mb-0">Brand architecture, market positioning, go-to-market planning.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="service-card">
+            <div class="service-icon bg-success bg-opacity-10 text-success">◉</div>
+            <h5 class="fw-semibold mb-2">Design</h5>
+            <p class="text-secondary small mb-0">UI/UX, brand identity, visual systems, and design documentation.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="service-card">
+            <div class="service-icon bg-warning bg-opacity-10 text-warning">⬡</div>
+            <h5 class="fw-semibold mb-2">Development</h5>
+            <p class="text-secondary small mb-0">WordPress, WooCommerce, headless builds, and web applications.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-3">
+          <div class="service-card">
+            <div class="service-icon bg-info bg-opacity-10 text-info">◑</div>
+            <h5 class="fw-semibold mb-2">Growth</h5>
+            <p class="text-secondary small mb-0">SEO, conversion optimization, analytics, and paid acquisition.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Featured Posts — featured-posts.php pattern ───────────── -->
+  <section id="work" class="py-5">
+    <div class="container py-3">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <div class="pattern-label">Pattern — featured-posts · Query Loop: category=featured</div>
+          <h2 class="fw-bold mb-0">Recent work</h2>
+        </div>
+        <a href="blog.html" class="btn btn-outline-secondary btn-sm d-none d-sm-inline-flex">View all →</a>
+      </div>
+      <div class="row g-4">
+
+        <div class="col-sm-6 col-md-3">
+          <article class="card h-100">
+            <div class="post-thumb" style="background:linear-gradient(135deg,#dbeafe,#93c5fd);"></div>
+            <div class="card-body">
+              <p class="text-secondary small mb-1 fw-medium">Brand Identity</p>
+              <h5 class="card-title fw-semibold mb-2" style="font-size:.95rem;">Revive Bakehouse</h5>
+              <p class="card-text text-secondary small">Brand refresh for an artisan bakery expanding from local to regional.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+              <a href="single.html" class="btn btn-sm btn-outline-primary">Read more</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+          <article class="card h-100">
+            <div class="post-thumb" style="background:linear-gradient(135deg,#dcfce7,#86efac);"></div>
+            <div class="card-body">
+              <p class="text-secondary small mb-1 fw-medium">E-Commerce</p>
+              <h5 class="card-title fw-semibold mb-2" style="font-size:.95rem;">Verdant Apparel</h5>
+              <p class="card-text text-secondary small">WooCommerce build for a sustainable fashion startup with 5,000+ SKUs.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+              <a href="single.html" class="btn btn-sm btn-outline-primary">Read more</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+          <article class="card h-100">
+            <div class="post-thumb" style="background:linear-gradient(135deg,#ede9fe,#c4b5fd);"></div>
+            <div class="card-body">
+              <p class="text-secondary small mb-1 fw-medium">Web Application</p>
+              <h5 class="card-title fw-semibold mb-2" style="font-size:.95rem;">Clearpath Logistics</h5>
+              <p class="card-text text-secondary small">Real-time fleet tracking dashboard for a mid-market carrier network.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+              <a href="single.html" class="btn btn-sm btn-outline-primary">Read more</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+          <article class="card h-100">
+            <div class="post-thumb" style="background:linear-gradient(135deg,#fef9c3,#fde047);"></div>
+            <div class="card-body">
+              <p class="text-secondary small mb-1 fw-medium">Marketing Site</p>
+              <h5 class="card-title fw-semibold mb-2" style="font-size:.95rem;">Axon Intelligence</h5>
+              <p class="card-text text-secondary small">Go-to-market site for an AI analytics SaaS company raising Series A.</p>
+            </div>
+            <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+              <a href="single.html" class="btn btn-sm btn-outline-primary">Read more</a>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── About ──────────────────────────────────────────────────── -->
+  <section id="about" class="py-5 bg-light">
+    <div class="container py-3">
+      <div class="row g-5 align-items-center">
+        <div class="col-md-6 order-md-2">
+          <div style="aspect-ratio:4/3;background:linear-gradient(135deg,#e0e7ff,#c7d2fe);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:3rem;color:#6366f1;opacity:.6;">◈</div>
+        </div>
+        <div class="col-md-6 order-md-1">
+          <div class="pattern-label">Template part — static content</div>
+          <h2 class="fw-bold mb-3">We build with intention</h2>
+          <p class="text-secondary mb-3">Founded in 2018, Northgate Digital is a Charlotte-based digital agency specializing in brand identity, web development, and growth strategy for companies ready to scale.</p>
+          <p class="text-secondary mb-4">Every engagement starts with understanding the business problem — not the deliverable. Then we design the right solution.</p>
+          <div class="row g-3 mb-4">
+            <div class="col-4 text-center">
+              <div class="fw-bold fs-3 text-primary" style="letter-spacing:-.02em;">140+</div>
+              <div class="text-secondary small">Projects shipped</div>
+            </div>
+            <div class="col-4 text-center">
+              <div class="fw-bold fs-3 text-primary" style="letter-spacing:-.02em;">7</div>
+              <div class="text-secondary small">Years operating</div>
+            </div>
+            <div class="col-4 text-center">
+              <div class="fw-bold fs-3 text-primary" style="letter-spacing:-.02em;">12</div>
+              <div class="text-secondary small">Team members</div>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-outline-primary">Work with us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Gallery — gallery-grid.php pattern ────────────────────── -->
+  <section class="py-5">
+    <div class="container py-3">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <div class="pattern-label">Pattern — gallery-grid · Query Loop: category=gallery</div>
+          <h2 class="fw-bold mb-0">Project gallery</h2>
+        </div>
+      </div>
+      <div class="row g-2 row-cols-2 row-cols-sm-3 row-cols-md-4">
+        <div class="col"><div class="gallery-item" style="background:linear-gradient(145deg,#dbeafe,#93c5fd);"></div></div>
+        <div class="col"><div class="gallery-item" style="background:linear-gradient(145deg,#dcfce7,#86efac);"></div></div>
+        <div class="col"><div class="gallery-item" style="background:linear-gradient(145deg,#fce7f3,#f9a8d4);"></div></div>
+        <div class="col"><div class="gallery-item" style="background:linear-gradient(145deg,#ede9fe,#c4b5fd);"></div></div>
+        <div class="col"><div class="gallery-item" style="background:linear-gradient(145deg,#fef9c3,#fde047);"></div></div>
+        <div class="col"><div class="gallery-item" style="background:linear-gradient(145deg,#ffedd5,#fed7aa);"></div></div>
+        <div class="col"><div class="gallery-item" style="background:linear-gradient(145deg,#e0f2fe,#7dd3fc);"></div></div>
+        <div class="col"><div class="gallery-item" style="background:linear-gradient(145deg,#f0fdf4,#86efac);"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Sponsors — sponsor-block.php pattern ─────────────────── -->
+  <section class="py-4 border-top border-bottom bg-light">
+    <div class="container">
+      <p class="text-center text-secondary small text-uppercase fw-semibold mb-4" style="letter-spacing:.1em;">
+        <span class="pattern-label d-block mb-1">Pattern — sponsor-block · Query Loop: category=sponsors</span>
+        Trusted by
+      </p>
+      <div class="row g-3 justify-content-center align-items-center row-cols-2 row-cols-sm-3 row-cols-md-6">
+        <div class="col"><div class="sponsor-pill">Revive Co.</div></div>
+        <div class="col"><div class="sponsor-pill">Verdant</div></div>
+        <div class="col"><div class="sponsor-pill">Clearpath</div></div>
+        <div class="col"><div class="sponsor-pill">Axon AI</div></div>
+        <div class="col"><div class="sponsor-pill">Harbor Labs</div></div>
+        <div class="col"><div class="sponsor-pill">Meridian</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ───────────────────────────────────────────────────── -->
+  <section id="contact" class="cta-section py-5 text-white">
+    <div class="container py-4 text-center" style="position:relative;z-index:1;">
+      <h2 class="fw-bold mb-2" style="letter-spacing:-.02em;">Ready to start something?</h2>
+      <p class="mb-4" style="opacity:.8;max-width:400px;margin:0 auto 28px;">Let's talk about your project — no long decks, no agency theater. Just a conversation.</p>
+      <a href="mailto:hello@northgate.digital" class="btn btn-light btn-lg px-5 fw-semibold">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ── Footer — footer.html + footer-attribution.html ───────── -->
+  <footer class="bg-dark text-white py-5">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <div class="fw-bold fs-5 mb-2" style="letter-spacing:-.02em;">Northgate <span class="text-primary">Digital</span></div>
+          <p class="text-secondary small mb-3" style="max-width:240px;">Digital strategy and creative execution for ambitious teams.</p>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-secondary small">LinkedIn</a>
+            <a href="#" class="text-secondary small">Twitter</a>
+            <a href="#" class="text-secondary small">Instagram</a>
+          </div>
+        </div>
+        <div class="col-md-2">
+          <div class="text-secondary small fw-semibold text-uppercase mb-3" style="letter-spacing:.08em;">Work</div>
+          <ul class="list-unstyled">
+            <li class="mb-1"><a href="#" class="text-secondary small">Strategy</a></li>
+            <li class="mb-1"><a href="#" class="text-secondary small">Design</a></li>
+            <li class="mb-1"><a href="#" class="text-secondary small">Development</a></li>
+            <li class="mb-1"><a href="#" class="text-secondary small">Growth</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <div class="text-secondary small fw-semibold text-uppercase mb-3" style="letter-spacing:.08em;">Company</div>
+          <ul class="list-unstyled">
+            <li class="mb-1"><a href="front-page.html" class="text-secondary small">Home</a></li>
+            <li class="mb-1"><a href="#about" class="text-secondary small">About</a></li>
+            <li class="mb-1"><a href="blog.html" class="text-secondary small">Blog</a></li>
+            <li class="mb-1"><a href="#contact" class="text-secondary small">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <div class="text-secondary small fw-semibold text-uppercase mb-3" style="letter-spacing:.08em;">Contact</div>
+          <address class="text-secondary small" style="font-style:normal;line-height:1.8;">
+            hello@northgate.digital<br>
+            +1 704 555 0142<br>
+            Charlotte, NC 28202
+          </address>
+        </div>
+      </div>
+      <hr class="border-secondary">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <p class="text-secondary small mb-0">© 2025 Northgate Digital. All rights reserved.</p>
+        <!-- footer-attribution.html template part (shown in free tier) -->
+        <p class="text-secondary small mb-0 attribution">
+          Theme: <a href="#" class="text-secondary">Vanilla NXTWRKS</a> — Powered by <a href="#" class="text-secondary">NXTWRKS</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
